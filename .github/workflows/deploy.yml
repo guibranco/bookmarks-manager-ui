@@ -22,24 +22,24 @@ jobs:
       fullSemVer: ${{ steps.gitversion.outputs.fullSemVer }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Install GitVersion
+      - name: 🔧 Install GitVersion
         uses: gittools/actions/gitversion/setup@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
-          versionSpec: "6.x"
+          versionSpec: '7.0.x'
 
-      - name: Determine Version
+      - name: 🏷️ Determine version number
         id: gitversion
         uses: gittools/actions/gitversion/execute@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
         with:
-          node-version: 22
+          node-version: 24
           cache: "npm"
 
       - name: Install dependencies
